@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & secrets
+.env
+
+# Generated data artifacts (keep sample_findings.json tracked)
+data/*.duckdb
+data/*.duckdb.wal
+outputs/findings_m5.json
+outputs/roi_comparison_m5.json
+outputs/overlap_diagnostics_m5.json
+outputs/executive_brief.md
+
+# OS & Editor
+.DS_Store
+.vscode/
+.idea/

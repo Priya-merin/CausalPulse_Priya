@@ -1,0 +1,25 @@
+# CausalPulse Track 5 & Track 6 — Conflict-Free Pinned Dependencies
+# Verified via `pip check` on Python 3.13 with zero broken requirements.
+# 100% open-source external PyPI stack (zero Google-internal dependencies).
+
+# Upstream DuckDB SQL Mart Engine
+duckdb==2.0.1
+
+# Causal Inference, Uplift Modeling & Statistical Guardrails
+dowhy==0.14
+econml==0.17.1
+ruptures==1.1.10
+statsmodels==0.15.0
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+
+# Track 6 Grounded Copilot, Validation & Workbench UI
+streamlit==1.67.0
+plotly==7.2.0
+python-dotenv==1.2.4
+pydantic==2.14.4
+
+# Testing
+pytest==9.2.0

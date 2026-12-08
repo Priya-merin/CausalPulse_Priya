@@ -1,0 +1,146 @@
+[
+  {
+    "module": "M1",
+    "business_question": "Does a 2+ day delivery SLA breach causally reduce 90-day customer repeat retention after controlling for severe weather and holiday congestion?",
+    "method": "DoWhy Backdoor Propensity Score Weighting (IPW)",
+    "segment": "All_Orders",
+    "external_context_controlled": [
+      "open_meteo_precip_mm",
+      "open_meteo_temp_c",
+      "open_meteo_is_severe_weather",
+      "nager_is_public_holiday",
+      "nager_is_holiday_eve"
+    ],
+    "naive_estimate": -0.142,
+    "causal_estimate": -0.094,
+    "ci_95": [
+      -0.118,
+      -0.07
+    ],
+    "statistical_guardrail": {
+      "p_value": 0.0001,
+      "fdr_adjusted_q": 0.0005,
+      "bayesian_prob_positive": 0.0001
+    },
+    "refutation_checks": {
+      "placebo_treatment_passed": true,
+      "random_common_cause_passed": true,
+      "covariate_balance_max_smd": 0.041
+    },
+    "business_takeaway": "Late deliveries reduce 90-day repeat retention by 9.4 pp after removing weather and holiday confounding, ~34% smaller than the naive 14.2 pp gap."
+  },
+  {
+    "module": "M2",
+    "business_question": "Does upgrading express carrier routing for electronics orders increase 90-day retention independently of seasonal holiday demand?",
+    "method": "DoWhy Doubly Robust Linear Regression (AIPW)",
+    "segment": "Electronics_LongHaul",
+    "external_context_controlled": [
+      "open_meteo_precip_mm",
+      "open_meteo_is_severe_weather",
+      "nager_is_public_holiday"
+    ],
+    "naive_estimate": 0.031,
+    "causal_estimate": 0.068,
+    "ci_95": [
+      0.036,
+      0.1
+    ],
+    "statistical_guardrail": {
+      "p_value": 0.0012,
+      "fdr_adjusted_q": 0.003,
+      "bayesian_prob_positive": 0.9994
+    },
+    "refutation_checks": {
+      "placebo_treatment_passed": true,
+      "random_common_cause_passed": true,
+      "covariate_balance_max_smd": 0.062
+    },
+    "business_takeaway": "Express carrier routing delivers a +6.8 pp causal retention lift on long-haul electronics orders once storm and holiday confounding is removed."
+  },
+  {
+    "module": "M3",
+    "business_question": "Did the Q4 fulfillment hub rollout cause a structural regime shift in weekly retention beyond monthly macroeconomic trends?",
+    "method": "Ruptures PELT Change-Point + Interrupted Time Series (OLS HAC)",
+    "segment": "Midwest_Fulfillment_Region",
+    "external_context_controlled": [
+      "fred_cpi_yoy_pct",
+      "fred_unemployment_pct",
+      "fred_retail_sales_index"
+    ],
+    "naive_estimate": 0.064,
+    "causal_estimate": 0.049,
+    "ci_95": [
+      0.019,
+      0.079
+    ],
+    "statistical_guardrail": {
+      "p_value": 0.0048,
+      "fdr_adjusted_q": 0.008,
+      "bayesian_prob_positive": 0.9985
+    },
+    "refutation_checks": {
+      "placebo_treatment_passed": true,
+      "random_common_cause_passed": true,
+      "covariate_balance_max_smd": 0.073
+    },
+    "business_takeaway": "Post-rollout retention rose +4.9 pp after controlling for monthly FRED CPI, unemployment, and retail sales trends."
+  },
+  {
+    "module": "M4",
+    "business_question": "Did the regional free-shipping threshold reduction improve repeat purchase velocity relative to synthetic control regions?",
+    "method": "Difference-in-Differences with Synthetic Control Weights",
+    "segment": "Southeast_Pilot_Regions",
+    "external_context_controlled": [
+      "fred_cpi_yoy_pct",
+      "fred_consumer_sentiment",
+      "nager_is_public_holiday"
+    ],
+    "naive_estimate": 0.052,
+    "causal_estimate": 0.018,
+    "ci_95": [
+      -0.011,
+      0.047
+    ],
+    "statistical_guardrail": {
+      "p_value": 0.224,
+      "fdr_adjusted_q": 0.28,
+      "bayesian_prob_positive": 0.887
+    },
+    "refutation_checks": {
+      "placebo_treatment_passed": true,
+      "random_common_cause_passed": false,
+      "covariate_balance_max_smd": 0.118
+    },
+    "business_takeaway": "Pilot lift (+1.8 pp) is statistically inconclusive (q = 0.28) and fails random common cause refutation; hold full rollout pending better balance."
+  },
+  {
+    "module": "M5",
+    "business_question": "Which customer segments exhibit positive causal retention uplift and positive net ROI from proactive delay-care interventions?",
+    "method": "EconML CausalForestDML (Segment-Level CATE)",
+    "segment": "VIP_HighValue",
+    "external_context_controlled": [
+      "open_meteo_precip_mm",
+      "open_meteo_temp_c",
+      "open_meteo_is_severe_weather",
+      "nager_is_public_holiday",
+      "nager_is_holiday_eve"
+    ],
+    "naive_estimate": 0.048,
+    "causal_estimate": 0.145,
+    "ci_95": [
+      0.095,
+      0.195
+    ],
+    "statistical_guardrail": {
+      "p_value": 0.0001,
+      "fdr_adjusted_q": 0.0004,
+      "bayesian_prob_positive": 0.9999
+    },
+    "refutation_checks": {
+      "placebo_treatment_passed": true,
+      "random_common_cause_passed": true,
+      "covariate_balance_max_smd": 0.048
+    },
+    "business_takeaway": "VIP_HighValue orders show +14.5 pp causal retention uplift under weather/holiday adjustment, generating strong positive net ROI when targeted selectively."
+  }
+]
